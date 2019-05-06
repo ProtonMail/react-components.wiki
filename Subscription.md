@@ -15,7 +15,7 @@ The API is returning `Subscription.Plans` which give use the list of plan (+addo
 }
 ```
 
-⚠️ addons name starts with a `Number`.
+⚠️ some plan name starts with a `Number`.
 
 The function `mergePlansMap` builds this `plansMap` from the current subscription and the user demand. We do it case per case to make it easier to maintain.
 
