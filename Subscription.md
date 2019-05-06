@@ -1,12 +1,21 @@
 ## Subsciption modal
 
-The API is returning `Subscription.Plans` which give use the list of plan (+addons) the user is having. The UI let the user edit his subscription in different places: `PlansSection`, `BillingSection` and `SubscriptionSection`. All plan customization happens in `SubscriptionModal`. Since the API is expecting a `PlanIDs` Object (`{ planID: quantity }`), we decided to setup the model like that:
+The API is returning `Subscription.Plans` which give use the list of plan (+addons) the user is having. The UI let the user edit his subscription in different places: `PlansSection`, `BillingSection` and `SubscriptionSection`. All plan customization happens in `SubscriptionModal`. Since the API is expecting a `PlanIDs` Object (`{ planID: quantity }`), we decided to setup the model like that: `{ planName: quantity }`
 
-``` js
+### plansMap
+
+``` json
 {
-   planName: quantity
+   "plus": 1,
+   "5address": 4,
+   "1gb": 4,
+   "1member": 3, 
+   "vpnplus": 1,
+   "1vpn": 7
 }
 ```
+
+⚠️ addons name starts with a `Number`.
 
 The function `mergePlansMap` builds this `plansMap` from the current subscription and the user demand. We do it case per case to make it easier to maintain.
 
